@@ -88,10 +88,12 @@ bool RtcPlus::setup()
         return false;
     }
 
+    // Remove commnets from RTC_DS3231::adjust to set time to compilation time 
+    //RTC_DS3231::adjust(DateTime(F(__DATE__), F(__TIME__)));
+    
     if(RtcPlus::lostPower()) 
     {
         // this will adjust to the date and time at compilation
-        RTC_DS3231::adjust(DateTime(F(__DATE__), F(__TIME__)));
     }
 
     //we don't need the 32K Pin, so disable it

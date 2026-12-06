@@ -164,6 +164,7 @@ static uint32_t msecMax = 0;
 
 void loop()
 {
+  int NO_AirThingsWavePlus_DATA_counter = 0;
   msecMax = millis() + SAMPLE_PERIOD * 1000;
   api_AirThingsWavePlus::CurrentValues currentValues;
 
@@ -208,10 +209,12 @@ void loop()
     {
       currentValues = api_AirThingsWavePlus::wave2.read();
       printAirThingsWavePlus(timeDateString, currentValues, temperatureEsp32Cpu);
+      NO_AirThingsWavePlus_DATA_counter = 0;
     }
     else
     {
       Serial.println("WARNING: NO AirThingsWavePlus DATA");
+      NO_AirThingsWavePlus_DATA_counter++;
     }
 
     api_AirThingsWavePlus::wave2.disconnect();
@@ -241,7 +244,8 @@ void loop()
     api_lcd2004::lcd2004.lcd_printAirThingsWavePlusData(timeDateString, currentValues, temperatureEsp32Cpu);
   }
 
-  if (enable_watchDawg)
+  if (   (enable_watchDawg)
+      && (NO_AirThingsWavePlus_DATA_counter < 5))
   {
     esp_task_wdt_reset();
   }
