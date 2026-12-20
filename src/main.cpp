@@ -30,7 +30,8 @@ static bool enable_eepromAT24C32     = true;
 static bool enable_lcdDisplay        = true;
 static bool enable_watchDawg         = true;
 
-static float temperatureEsp32Cpu = 0.0;
+static float temperatureEsp32Cpu             = 0.0;
+static int NO_AirThingsWavePlus_DATA_counter = 0;
 
 void printAirThingsWavePlus(char* timeString, api_AirThingsWavePlus::CurrentValues currentValues, float temperatureEsp32Cpu);
 
@@ -164,7 +165,6 @@ static uint32_t msecMax = 0;
 
 void loop()
 {
-  int NO_AirThingsWavePlus_DATA_counter = 0;
   msecMax = millis() + SAMPLE_PERIOD * 1000;
   api_AirThingsWavePlus::CurrentValues currentValues;
 
@@ -213,15 +213,18 @@ void loop()
     }
     else
     {
-      Serial.println("WARNING: NO AirThingsWavePlus DATA");
       NO_AirThingsWavePlus_DATA_counter++;
+      Serial.print("WARNING: NO AirThingsWavePlus DATA: ");
+      Serial.println(NO_AirThingsWavePlus_DATA_counter);
     }
 
     api_AirThingsWavePlus::wave2.disconnect();
   }
   else
   {
-    Serial.println("WARNING: NO AirThingsWavePlus DATA");
+    NO_AirThingsWavePlus_DATA_counter++;
+    Serial.print("WARNING: NO AirThingsWavePlus DATA: ");
+    Serial.println(NO_AirThingsWavePlus_DATA_counter);
   }
 
   if (enable_mqtt)
